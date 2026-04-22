@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Timer, 
-  Leaf, 
-  ChevronDown, 
-  ChevronRight, 
-  Star, 
-  CheckCircle2, 
-  MessageSquare, 
-  Phone, 
-  X, 
+import React, { useState, useEffect } from 'react';
+import LoadingScreen from './LoadingScreen';
+import {
+  ShieldCheck,
+  Timer,
+  Leaf,
+  ChevronDown,
+  ChevronRight,
+  Star,
+  CheckCircle2,
+  MessageSquare,
+  Phone,
+  X,
   Menu,
   Bug,
   Rat,
@@ -23,8 +24,8 @@ const Logo = ({ className = "" }: { className?: string }) => (
     <div className="relative flex items-center justify-center w-auto h-full">
       <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[60px] h-[60px] md:w-[70px] md:h-[70px]">
         {/* House */}
-        <path d="M50 8 L10 50 H20 V90 H40 V65 H60 V90 H80 V50 H90 Z" stroke="black" strokeWidth="5" strokeLinejoin="round"/>
-        <path d="M72 30 V12 H82 V40" stroke="black" strokeWidth="5" strokeLinecap="square"/>
+        <path d="M50 8 L10 50 H20 V90 H40 V65 H60 V90 H80 V50 H90 Z" stroke="black" strokeWidth="5" strokeLinejoin="round" />
+        <path d="M72 30 V12 H82 V40" stroke="black" strokeWidth="5" strokeLinecap="square" />
 
         {/* Ant */}
         <g stroke="black" strokeWidth="2.5" strokeLinecap="round" fill="black">
@@ -34,20 +35,20 @@ const Logo = ({ className = "" }: { className?: string }) => (
           <ellipse cx="50" cy="48" rx="6" ry="8" />
           {/* Abdomen */}
           <ellipse cx="50" cy="65" rx="8" ry="12" />
-          
+
           {/* Antennae */}
-          <path d="M48 32 Q42 25 45 20 M52 32 Q58 25 55 20" fill="none"/>
-          
+          <path d="M48 32 Q42 25 45 20 M52 32 Q58 25 55 20" fill="none" />
+
           {/* Legs */}
-          <path d="M45 42 Q30 35 32 48 M55 42 Q70 35 68 48" fill="none"/>
-          <path d="M44 48 Q28 50 25 58 M56 48 Q72 50 75 58" fill="none"/>
-          <path d="M45 54 Q35 65 30 75 M55 54 Q65 65 70 75" fill="none"/>
+          <path d="M45 42 Q30 35 32 48 M55 42 Q70 35 68 48" fill="none" />
+          <path d="M44 48 Q28 50 25 58 M56 48 Q72 50 75 58" fill="none" />
+          <path d="M45 54 Q35 65 30 75 M55 54 Q65 65 70 75" fill="none" />
         </g>
-        
+
         {/* Green ban symbol */}
         <circle cx="50" cy="50" r="34" stroke="#4a8f4c" strokeWidth="6" fill="none" />
         <path d="M26 74 L74 26" stroke="#4a8f4c" strokeWidth="8" strokeLinecap="round" />
-        <path d="M48 95 C 48 95 35 90 32 75" stroke="#4a8f4c" strokeWidth="6" strokeLinecap="round" fill="none"/>
+        <path d="M48 95 C 48 95 35 90 32 75" stroke="#4a8f4c" strokeWidth="6" strokeLinecap="round" fill="none" />
       </svg>
     </div>
     <div className="text-center mt-1 flex flex-col items-center justify-center w-full">
@@ -63,6 +64,11 @@ const Logo = ({ className = "" }: { className?: string }) => (
 
 // --- Components ---
 
+const CTAButton = ({ text = "Contactar por WhatsApp" }: { text?: string }) => (
+  <a href="https://wa.me/528444642271?text=Hola%20Buen%20dia.%20me%20gustaria%20cotizar%20su%20servicio" className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold px-8 py-4 rounded-xl hover:bg-[#128C7E] transition-all text-lg w-full md:w-auto shadow-lg shadow-green-100">
+    <MessageSquare size={24} /> {text}
+  </a>
+);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +79,7 @@ const Navbar = () => {
         <a href="#" className="flex items-center hover:opacity-90 transition-opacity">
           <Logo />
         </a>
-        
+
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-ink/80">
           <a href="#beneficios" className="hover:text-primary transition-colors">Beneficios</a>
@@ -93,7 +99,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -118,7 +124,7 @@ const Hero = () => {
   return (
     <section className="relative overflow-hidden bg-bg py-20 px-10">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_380px] gap-20 items-center">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
@@ -127,52 +133,38 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 bg-[#E8F5E9] text-primary-dark px-4 py-1.5 rounded-full text-[13px] font-bold tracking-wider uppercase">
             <span>⭐ 4.9/5 Calificación de clientes</span>
           </div>
-          
+
           <h1 className="text-5xl md:text-[52px] font-extrabold leading-[1.1] text-ink font-display tracking-tight">
             Recupera la paz de un hogar <br /><span className="text-primary">libre de plagas</span> hoy.
           </h1>
-          
-          <p className="text-lg text-[#5D6D7E] leading-relaxed max-w-lg">
-            Fumigación profesional, ecológica y 100% segura para niños y mascotas. Eliminamos cucarachas, roedores y más con garantía por escrito.
-          </p>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-            <div className="flex items-center gap-2 text-sm font-semibold"><span className="text-primary font-bold">✓</span> Pet-Friendly</div>
-            <div className="flex items-center gap-2 text-sm font-semibold"><span className="text-primary font-bold">✓</span> Sin Olores</div>
-            <div className="flex items-center gap-2 text-sm font-semibold"><span className="text-primary font-bold">✓</span> Garantía 30 días</div>
-          </div>
 
-          <div className="border-l-4 border-primary pl-4 italic text-[#5D6D7E] text-sm max-w-md">
-            "Excelente servicio. Teníamos problemas con hormigas y desaparecieron en una sesión. El técnico fue muy profesional."
-            <br /><strong className="text-ink not-italic">— Martha Rodríguez, Bosques de las Lomas.</strong>
-          </div>
+          <p className="text-lg text-[#5D6D7E] leading-relaxed max-w-lg mb-6">
+            Fumigación ecológica, segura para niños y mascotas. Resultados garantizados.
+          </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
           className="relative"
         >
-          <div className="bg-white rounded-[24px] shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-8 space-y-6">
-            <h3 className="font-display font-bold text-xl text-center">Cotiza Gratis Ahora</h3>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <input type="text" placeholder="Tu nombre completo" className="w-full px-4 py-3 border-[1.5px] border-gray-100 rounded-xl outline-none focus:border-primary transition-colors text-sm" />
-              <input type="tel" placeholder="WhatsApp de contacto" className="w-full px-4 py-3 border-[1.5px] border-gray-100 rounded-xl outline-none focus:border-primary transition-colors text-sm" />
-              <select className="w-full px-4 py-3 border-[1.5px] border-gray-100 rounded-xl outline-none focus:border-primary transition-colors text-sm appearance-none bg-white">
-                <option>¿Qué plaga necesitas controlar?</option>
-                <option>Cucarachas</option>
-                <option>Roedores / Ratas</option>
-                <option>Chinches / Termitas</option>
-                <option>Hormigas / Otros</option>
-              </select>
-              <button className="w-full bg-primary text-white font-bold py-4 rounded-xl hover:bg-primary-dark transition-all text-base">
-                Quiero mi diagnóstico gratis
+          <div className="bg-white rounded-[24px] shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-6 md:p-8 space-y-6">
+            <h3 className="font-display font-bold text-2xl md:text-3xl text-center text-ink leading-tight">¿Problemas con plagas?</h3>
+            <p className="text-center text-gray-500 text-sm">Descríbenos tu necesidad y te atenderemos de inmediato.</p>
+            <form className="space-y-4" onSubmit={(e) => {
+              e.preventDefault();
+              const formData = new FormData(e.currentTarget as HTMLFormElement);
+              const nombre = formData.get('nombre');
+              const necesidad = formData.get('necesidad');
+              const text = `Hola! Soy ${nombre}. Necesito ayuda con: ${necesidad}.`;
+              window.open(`https://wa.me/528444642271?text=${encodeURIComponent(text)}`, '_blank');
+            }}>
+              <input name="nombre" type="text" required placeholder="Tu nombre" className="w-full px-4 py-4 border-[1.5px] border-gray-100 rounded-xl outline-none focus:border-primary transition-colors text-base md:text-sm" />
+              <input name="necesidad" type="text" required placeholder="¿Qué problema o plaga tienes?" className="w-full px-4 py-4 border-[1.5px] border-gray-100 rounded-xl outline-none focus:border-primary transition-colors text-base md:text-sm" />
+              <button type="submit" className="w-full bg-[#25D366] text-white font-bold py-4 rounded-xl hover:bg-[#128C7E] transition-all text-lg flex items-center justify-center gap-2">
+                <MessageSquare size={24} /> Contactar por WhatsApp
               </button>
-              <div className="text-center text-xs text-gray-400">O si prefieres atención inmediata:</div>
-              <a href="https://wa.me/528444642271?text=Hola%20Buen%20dia.%20me%20gustaria%20cotizar%20su%20servicio" className="w-full bg-[#25D366] text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
-                <MessageSquare size={18} /> Contactar por WhatsApp
-              </a>
             </form>
           </div>
         </motion.div>
@@ -205,7 +197,7 @@ const Benefits = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-10">
           {benefits.map((b, idx) => (
-            <div 
+            <div
               key={idx}
               className="flex items-start gap-4"
             >
@@ -263,17 +255,17 @@ const ServicesGrid = () => {
           <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Especialistas en</div>
           <h2 className="text-4xl md:text-5xl font-extrabold text-ink font-display">Nuestras Soluciones</h2>
         </div>
-        
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((s, idx) => (
-            <div 
+            <div
               key={idx}
               className="bg-white p-8 rounded-[24px] shadow-sm border border-gray-50 hover:shadow-lg transition-all flex flex-col items-start"
             >
               <div className="text-3xl mb-4">{s.icon}</div>
               <h4 className="font-bold text-lg text-ink mb-2 font-display">{s.title}</h4>
               <p className="text-gray-500 text-sm mb-6 leading-relaxed">{s.desc}</p>
-              <button 
+              <button
                 onClick={() => setSelectedService(s)}
                 className="mt-auto text-primary font-bold text-xs hover:gap-3 transition-all flex items-center gap-2"
               >
@@ -288,14 +280,14 @@ const ServicesGrid = () => {
       <AnimatePresence>
         {selectedService && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedService(null)}
               className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
             />
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -310,7 +302,7 @@ const ServicesGrid = () => {
                       <p className="text-primary font-bold text-sm tracking-widest uppercase">Protocolo Profesional</p>
                     </div>
                   </div>
-                  <button 
+                  <button
                     onClick={() => setSelectedService(null)}
                     className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-400"
                   >
@@ -321,8 +313,8 @@ const ServicesGrid = () => {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <h4 className="font-bold text-ink flex items-center gap-2">
-                       <ShieldAlert size={18} className="text-orange-500" />
-                       Riesgo de Propagación
+                      <ShieldAlert size={18} className="text-orange-500" />
+                      Riesgo de Propagación
                     </h4>
                     <p className="text-gray-500 leading-relaxed text-sm bg-orange-50/50 p-4 rounded-2xl border border-orange-100">
                       {selectedService.propagation}
@@ -331,8 +323,8 @@ const ServicesGrid = () => {
 
                   <div className="space-y-2">
                     <h4 className="font-bold text-ink flex items-center gap-2">
-                       <CheckCircle2 size={18} className="text-primary" />
-                       Nuestra Solución Cerobichos
+                      <CheckCircle2 size={18} className="text-primary" />
+                      Nuestra Solución Cerobichos
                     </h4>
                     <p className="text-gray-500 leading-relaxed text-sm bg-green-50/50 p-4 rounded-2xl border border-green-100">
                       {selectedService.solution}
@@ -341,14 +333,16 @@ const ServicesGrid = () => {
                 </div>
 
                 <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                  <a 
-                    href="#cotizar" 
+                  <a
+                    href="https://wa.me/528444642271?text=Hola%20Buen%20dia."
+                    target="_blank"
+                    rel="noreferrer"
                     onClick={() => setSelectedService(null)}
-                    className="flex-1 bg-primary text-white text-center py-4 rounded-2xl font-bold hover:bg-primary-dark transition-all"
+                    className="flex-1 bg-[#25D366] text-white text-center py-4 rounded-2xl font-bold hover:bg-[#128C7E] transition-all flex items-center justify-center gap-2"
                   >
-                    Cotizar Servicio
+                    <MessageSquare size={20} /> Contactar
                   </a>
-                  <button 
+                  <button
                     onClick={() => setSelectedService(null)}
                     className="flex-1 border-2 border-gray-100 text-ink py-4 rounded-2xl font-bold hover:bg-gray-50 transition-all"
                   >
@@ -366,17 +360,17 @@ const ServicesGrid = () => {
 
 const TrustSection = () => {
   const gallery = [
-    { 
+    {
       url: "https://images.unsplash.com/photo-1621905235277-22684846461c?auto=format&fit=crop&q=80&w=600",
       caption: "Equipo de Protección",
       desc: "Seguridad total en cada aplicación."
     },
-    { 
+    {
       url: "https://images.unsplash.com/photo-1595186008639-661609187ecb?auto=format&fit=crop&q=80&w=600",
       caption: "Técnicos Certificados",
       desc: "Personal capacitado y confiable."
     },
-    { 
+    {
       url: "https://images.unsplash.com/photo-1624395011382-3cc12543e0d8?auto=format&fit=crop&q=80&w=600",
       caption: "Tecnología Avanzada",
       desc: "Insumos ecológicos sin olor."
@@ -394,7 +388,7 @@ const TrustSection = () => {
           <p className="text-lg text-gray-500 leading-relaxed">
             Sabemos que tu seguridad es lo primero. Por eso, todos nuestros técnicos están uniformados, identificados y cuentan con las certificaciones necesarias para operar en tu hogar o negocio.
           </p>
-          
+
           <div className="space-y-4">
             <div className="flex items-center gap-4 p-4 bg-bg rounded-2xl border border-gray-50">
               <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary font-bold">01</div>
@@ -428,9 +422,12 @@ const TrustSection = () => {
               <img src={gallery[1].url} alt={gallery[1].caption} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" referrerPolicy="no-referrer" />
             </div>
             <div className="rounded-3xl overflow-hidden shadow-lg h-40">
-               <img src={gallery[2].url} alt={gallery[2].caption} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" referrerPolicy="no-referrer" />
+              <img src={gallery[2].url} alt={gallery[2].caption} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" referrerPolicy="no-referrer" />
             </div>
           </div>
+        </div>
+        <div className="mt-16 text-center lg:col-span-2">
+          <CTAButton />
         </div>
       </div>
     </section>
@@ -461,76 +458,14 @@ const ProcessSteps = () => {
             </React.Fragment>
           ))}
         </div>
+        <div className="mt-16 text-center">
+          <CTAButton />
+        </div>
       </div>
     </section>
   );
 };
 
-const QuoteForm = () => {
-  return (
-    <section id="cotizar" className="py-24 px-6 bg-white">
-      <div className="max-w-6xl mx-auto bg-bg rounded-[24px] overflow-hidden flex flex-col lg:flex-row shadow-[0_20px_40px_rgba(0,0,0,0.08)] border border-gray-50">
-        <div className="lg:w-1/2 p-12 lg:p-20 bg-primary text-white space-y-8 flex flex-col justify-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold font-display leading-[1.1]">Presupuesto sin compromiso.</h2>
-          <p className="text-xl opacity-90 leading-relaxed">
-            Respuesta en menos de 15 minutos. Obtén el diagnóstico técnico profesional para blindar tu hogar hoy.
-          </p>
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <CheckCircle2 size={24} />
-              </div>
-              <span className="font-semibold text-lg">Sin necesidad de desalojo</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <CheckCircle2 size={24} />
-              </div>
-              <span className="font-semibold text-lg">Garantía por escrito</span>
-            </div>
-          </div>
-        </div>
-        
-        <div className="lg:w-1/2 p-12 lg:p-20 bg-white">
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-            <div>
-              <label className="block text-xs font-bold text-ink mb-2 uppercase tracking-widest opacity-50">Nombre Completo</label>
-              <input 
-                type="text" 
-                placeholder="Ej. Ana Martínez" 
-                className="w-full px-6 py-4 bg-bg border-[1.5px] border-transparent focus:border-primary focus:bg-white rounded-xl outline-none transition-all text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-ink mb-2 uppercase tracking-widest opacity-50">WhatsApp o Teléfono</label>
-              <input 
-                type="tel" 
-                placeholder="Para enviarte la cotización" 
-                className="w-full px-6 py-4 bg-bg border-[1.5px] border-transparent focus:border-primary focus:bg-white rounded-xl outline-none transition-all text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-ink mb-2 uppercase tracking-widest opacity-50">¿Qué plaga detectaste?</label>
-              <select 
-                 className="w-full px-6 py-4 bg-bg border-[1.5px] border-transparent focus:border-primary focus:bg-white rounded-xl outline-none transition-all appearance-none text-sm bg-bg"
-              >
-                <option>Selecciona una opción</option>
-                <option>Cucarachas / Hormigas</option>
-                <option>Roedores</option>
-                <option>Chinche de cama</option>
-                <option>Otro / No estoy seguro</option>
-              </select>
-            </div>
-            <button className="w-full bg-primary text-white font-bold py-5 rounded-xl shadow-xl shadow-green-100 hover:bg-primary-dark transition-all text-lg mt-4">
-              Quiero mi diagnóstico gratis
-            </button>
-            <p className="text-[11px] text-center text-gray-400 mt-4 italic">No compartimos tus datos. Privacidad 100% segura.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -549,7 +484,7 @@ const FAQ = () => {
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
             <div key={idx} className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-              <button 
+              <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                 className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
               >
@@ -558,7 +493,7 @@ const FAQ = () => {
               </button>
               <AnimatePresence>
                 {openIndex === idx && (
-                  <motion.div 
+                  <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -573,6 +508,9 @@ const FAQ = () => {
             </div>
           ))}
         </div>
+        <div className="mt-16 text-center">
+          <CTAButton />
+        </div>
       </div>
     </section>
   );
@@ -583,7 +521,7 @@ const Testimonials = () => {
     <section className="py-24 px-6 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-20 font-display text-ink">Voces de Confianza</h2>
-        
+
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
@@ -635,7 +573,7 @@ const Footer = () => {
               Líderes en control de plagas con tecnología ecológica. Llevamos tranquilidad y salud a tu hogar y empresa.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-12">
             <div className="space-y-4">
               <div className="font-bold uppercase tracking-widest text-primary text-[10px]">Empresa</div>
@@ -654,7 +592,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-white/30 text-xs">
           <p>© 2024 Cerobichos. Control de Plagas Premium.</p>
           <div className="flex gap-6 uppercase tracking-widest font-bold">
@@ -669,7 +607,7 @@ const Footer = () => {
 
 const WhatsAppButton = () => {
   return (
-    <motion.a 
+    <motion.a
       href="https://wa.me/528444642271?text=Hola%20Buen%20dia.%20me%20gustaria%20cotizar%20su%20servicio"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
@@ -685,21 +623,28 @@ const WhatsAppButton = () => {
 };
 
 export default function LandingPage() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 3200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-bg selection:bg-primary-dark/20">
+      <AnimatePresence>{loading && <LoadingScreen />}</AnimatePresence>
       <Navbar />
       <Hero />
       <Benefits />
       <TrustSection />
       <ServicesGrid />
       <ProcessSteps />
-      
+
       {/* Testimonials Simplified to match mini-style if needed */}
       <Testimonials />
       <FAQ />
-      
-      {/* Quote Form Re-styled to match theme at the end too if needed or used as section */}
-      <QuoteForm />
+
+
 
       <Footer />
       <WhatsAppButton />
